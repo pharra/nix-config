@@ -88,12 +88,13 @@
     desktop = "base";
     nixos-modules = [
       {
-        services.pharra.common.enable = true;
+        services.pharra.user-group.enable = true;
         services.pharra.denial.enable = true;
         fileSystems."/" = {
           device = "/dev/disk/by-label/nixos";
           fsType = "ext4";
         };
+        boot.loader.grub.device = "/dev/disk/by-label/boot";
       }
     ];
   }
