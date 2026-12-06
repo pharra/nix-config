@@ -41,6 +41,16 @@ with lib; let
         default = null;
         example = "my-device";
       };
+
+      tags = mkOption {
+        description = ''
+          给这台机器打的 dnsmasq tag（渲染成 dhcp-host 的 set:<tag>）。
+          用来把 dhcp-boot 之类的选项限定给特定机器，例如只让 zed 走 iPXE。
+        '';
+        type = types.listOf types.str;
+        default = [];
+        example = ["zednet"];
+      };
     };
   };
 

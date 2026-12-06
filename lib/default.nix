@@ -45,6 +45,7 @@
       inputs.babry.nixosModules.default
       inputs.droidloom.nixosModules.default
       inputs.zed-launcher.nixosModules.default
+      inputs.guesthouse.nixosModules.default
     ]
     ++ (builtins.attrValues modules)
     ++ [
@@ -67,7 +68,12 @@
     inherit nixosSystem common-nixos-modules commonSpecialArgs netboot variants;
   };
 
-  machines = import ../hosts/machines.nix {inherit inputs netboot mkZedGuest;};
+  # 通用版：给宿主机里实例化任意机器（这里给 pixiecore-host 喂 bare）
+  mkNetbootSystem = import ../modules/boot/netboot/mkNetbootSystem.nix {
+    inherit nixosSystem common-nixos-modules commonSpecialArgs variants;
+  };
+
+  machines = import ../hosts/machines.nix {inherit inputs netboot mkZedGuest mkNetbootSystem;};
 
   stable_args = {inherit nixpkgs;};
 

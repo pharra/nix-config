@@ -33,15 +33,18 @@ in {
         canTouchEfiVariables = true;
         efiSysMountPoint = "/boot/efi"; # ← use the same mount point here.
       };
-      systemd-boot.enable = true;
+      # mkDefault：没有磁盘/ESP 的机器可以关掉它
+      systemd-boot.enable = lib.mkDefault true;
     };
     networking.networkmanager.enable = true;
     services.pharra = {
-      libvirt.enable = true;
+      # mkDefault：内存机器这类不需要虚拟化的机器可以关掉
+      libvirt.enable = lib.mkDefault true;
       user-group.enable = true;
     };
 
-    boot.binfmt.emulatedSystems = builtins.filter (p: p != pkgs.stdenv.hostPlatform.system) ["aarch64-linux" "x86_64-linux"];
+    # mkDefault：内存机器这类不需要跑异构二进制的机器可以清空
+    boot.binfmt.emulatedSystems = lib.mkDefault (builtins.filter (p: p != pkgs.stdenv.hostPlatform.system) ["aarch64-linux" "x86_64-linux"]);
 
     # fix amdgpu flicker issue
     boot.kernelPackages = lib.mkOverride 1400 pkgs.linuxPackages_6_18;
@@ -62,7 +65,8 @@ in {
     # The primary use case is to ensure when using ZFS that a pool isn't imported accidentally on a wrong machine.
     networking.hostId = lib.mkDefault (lib.toLower (lib.substring 0 8 (builtins.hashString "sha256" "${config.networking.hostName}")));
 
-    hardware.enableRedistributableFirmware = true;
+    # mkDefault：不跑在真实硬件上的机器可以关掉，省下 ~900 MB
+    hardware.enableRedistributableFirmware = lib.mkDefault true;
     # do garbage collection weekly to keep disk usage low
     nix.gc = {
       automatic = lib.mkDefault true;

@@ -55,3 +55,38 @@ zfs pool 名、`/boot/efi` 的来源），所以改地址只需要改那一个�
 2. **改这条链之后，务必至少做一次强制求值**（`nix eval` 单个配置的 toplevel drvPath），
    而不要只看 `attrNames` —— 惰性求值下，很多错误（比如模块里变量没绑定）
    只有在真正算 drv 的时候才会暴露。
+
+## 第三条路径：pixiecore 引导纯内存机器（bare）
+
+zed 那两条走 iPXE + 网络盘，`bare` 是另一回事：纯内存机器（`/` 与 `/nix` 全在 tmpfs），
+没有磁盘、也不需要网络根，只要把内核 + 自包含 initrd 递给它。
+homelab 用 `services.pharra.pixiecore-host`（`modules/boot/netboot/pixiecore-host/`）做这件事。
+
+| 文件 / 选项 | 负责 |
+| --- | --- |
+| `modules/boot/netboot/pixiecore-host/` | pixiecore（API 模式 + proxyDHCP）+ 一个 30 行的 MAC → 引导描述 API |
+| `modules/boot/netboot/mkNetbootSystem.nix` | 在 homelab 的求值里实例化 `hosts/bare`，拿到它的 kernel 与 netboot initrd |
+| `hosts/homelab/default.nix` | `services.pharra.pixiecore-host.guests.bare.{system,macs}`（`bareMacs` 就在同文件顶部） |
+| `hosts/bare/default.nix` | netboot 格式的文件系统布局（`/nix-store.squashfs` 整个塞进 initrd） |
+
+为什么是 API 模式而不是 `pixiecore boot <kernel> <initrd>`：静态模式会应答**所有** PXE 客户端；
+API 模式下 pixiecore 只为 `guests` 里登记的 MAC 服务，没登记的机器（比如 zed）完全不受影响。
+既然同一张 LAN 上还有可能跑 iPXE，这一点是必需的。另外 `--dhcp-no-bind`（proxyDHCP）
+让地址仍然由 dnsmasq 分配，pixiecore 只补引导信息，不抢 67 端口。
+
+对应的 dnsmasq 侧也有约束：`hosts/homelab/network.nix` 里 iPXE 的 `dhcp-boot` 带了
+`tag:zednet`，只有 zed 的 MAC（`staticHosts` 里打了 `tags = ["zednet"]`）会收到 iPXE 选项，
+其他机器不会和 pixiecore 抢同一台客户端的引导应答。
+
+验证方式（本地不用真机也能跑通整条链）：
+
+```bash
+# 1) 生成的 MAC 表长什么样
+nix eval --raw .#nixosConfigurations.homelab.config.environment.etc."pixiecore/machines.json".source | xargs cat
+
+# 2) 用一个桥 + dnsmasq + pixiecore + qemu 的 PXE 网卡走一遍
+#    （pixiecore 起在 8082，API 在 127.0.0.1:8081，qemu 的 MAC 要和 machines.json 对上）
+```
+
+踩过的点：`init` 必须来自**同一个** toplevel（`init=<toplevel>/init`），否则 switch-root 后
+找不到对应的 store 路径；`console=ttyS0` 之类的调试参数可以用 `guests.<name>.extraKernelParams` 加。

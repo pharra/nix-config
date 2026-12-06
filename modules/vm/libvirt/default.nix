@@ -10,6 +10,15 @@ in {
   options = {
     services.pharra.libvirt = {
       enable = mkEnableOption "libvirt virtualization";
+
+      enableKvmfr = mkOption {
+        type = types.bool;
+        default = true;
+        description = ''
+          Enable KVMFR (KVM Frame Relay) support for low-latency remote desktop.
+          This is useful for running virtual machines with graphical interfaces over a network.
+        '';
+      };
     };
   };
 
@@ -42,24 +51,30 @@ in {
       };
     };
 
-    boot.kernelModules = ["kvmfr"];
-    boot.extraModulePackages = with config.boot.kernelPackages; [
+    boot.kernelModules = mkIf cfg.enableKvmfr ["kvmfr"];
+    boot.extraModulePackages = mkIf cfg.enableKvmfr (with config.boot.kernelPackages; [
       kvmfr
-    ];
-    boot.extraModprobeConfig = ''
+    ]);
+    boot.extraModprobeConfig = mkIf cfg.enableKvmfr ''
       # 这里的内存大小计算方法和虚拟机的 shmem 一项相同。
       options kvmfr static_size_mb=256
     '';
-    services.udev.extraRules = ''
+    services.udev.extraRules = mkIf cfg.enableKvmfr ''
       SUBSYSTEM=="kvmfr", GROUP="libvirtd", MODE="0660"
     '';
 
-    environment.systemPackages = with pkgs; [
-      virt-manager
+    environment.systemPackages =
+      [
+        pkgs.virt-manager
 
-      swtpm
-
-      looking-glass-client
-    ];
+        pkgs.swtpm
+      ]
+      ++ (
+        if cfg.enableKvmfr
+        then [
+          pkgs.looking-glass-client
+        ]
+        else []
+      );
   };
 }

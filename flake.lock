@@ -49,11 +49,11 @@
         "nixpkgsUnstable": "nixpkgsUnstable"
       },
       "locked": {
-        "lastModified": 1795351221,
-        "narHash": "sha256-buLI2Zg6pOgZHdD/PudxLDB6uu5Y9VQoMvHtks8zHkE=",
+        "lastModified": 1795391572,
+        "narHash": "sha256-250Vfyx+6kEpeB5dMet28ObpTeVeRQRwfpwLWLRHZgk=",
         "owner": "pharra",
         "repo": "denial",
-        "rev": "529138d48c9e791bcb39809b61811c8aed06bd00",
+        "rev": "eaced9bc2cd8c1744d22bd8b429de4b5b484768b",
         "type": "github"
       },
       "original": {
@@ -184,6 +184,26 @@
         "owner": "denialwm",
         "repo": "gpui-touch",
         "rev": "c6d856299c3206311045e5135abb4dc0455e97d2",
+        "type": "github"
+      }
+    },
+    "guesthouse": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795921797,
+        "narHash": "sha256-lCp9eVxoTdvLB1lNHylBTUAoNs0w02r9jKp4zFvic6Q=",
+        "owner": "ruxnhq",
+        "repo": "guesthouse",
+        "rev": "93299868837b4ae9fe24481d5acb83539e249235",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ruxnhq",
+        "repo": "guesthouse",
         "type": "github"
       }
     },
@@ -419,6 +439,7 @@
         "denial": "denial",
         "dms-plugin-registry": "dms-plugin-registry",
         "droidloom": "droidloom",
+        "guesthouse": "guesthouse",
         "hjem": "hjem",
         "niri-glass": "niri-glass",
         "nix-cachyos-kernel": "nix-cachyos-kernel",

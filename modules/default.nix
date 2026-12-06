@@ -39,6 +39,7 @@
   nvme-auto = import ./hardware/nvme-auto;
   nvmf = import ./boot/netboot/nvmf;
   openwrt = import ./network/openwrt;
+  pixiecore-host = import ./boot/netboot/pixiecore-host;
   preservation = import ./core/preservation;
   scripts = import ./core/scripts;
   sftp-server = import ./network/sftp-server;

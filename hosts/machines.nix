@@ -7,6 +7,7 @@
   inputs,
   netboot,
   mkZedGuest,
+  mkNetbootSystem,
 }: [
   # azure 云主机（同一份配置，两个架构）
   {
@@ -78,7 +79,20 @@
       inherit (inputs) nixpkgs;
       # 生成在 homelab 上运行的 zed guest 系统（NFS 启动）
       inherit mkZedGuest;
+      # 生成 bare 的 netboot 系统，喂给 pixiecore
+      inherit mkNetbootSystem;
     };
+  }
+
+  # 纯内存机器：/ 与 /nix 全在 tmpfs 上，关机即清空（见 hosts/bare/default.nix）。
+  # 由 homelab 上的 pixiecore 网络引导（services.pharra.pixiecore-host）。
+  {
+    name = "bare";
+    system = "x86_64-linux";
+    desktop = "base";
+    nixos-modules = [
+      ./bare
+    ];
   }
 
   # denial example

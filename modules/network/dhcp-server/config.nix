@@ -50,13 +50,15 @@ in {
         iface = network.interface;
         stateDir = "/var/lib/dnsmasq-${iface}";
         # Format static host entries for dnsmasq dhcp-host option
-        # Format: dhcp-host=MAC,IP[,hostname]
+        # Format: dhcp-host=MAC,IP[,hostname][,set:tag...]
         staticHostEntries =
           map (
             host:
-              if host.hostname != null
-              then "${host.mac},${host.ip},${host.hostname}"
-              else "${host.mac},${host.ip}"
+              concatStringsSep "," (
+                [host.mac host.ip]
+                ++ lib.optional (host.hostname != null) host.hostname
+                ++ map (tag: "set:${tag}") host.tags
+              )
           )
           network.staticHosts;
         dnsmasqConf = settingsFormat.generate "dnsmasq-${iface}.conf" ({

@@ -44,6 +44,8 @@ in {
     };
   };
 
+  programs.guesthouse.enable = true;
+
   services.sunshine = lib.mkIf config.services.pharra.desktop.enable {
     enable = false;
     autoStart = true;

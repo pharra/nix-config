@@ -53,6 +53,7 @@ in {
         "render"
         "podman"
         "incus-admin"
+        "kvm"
       ];
       openssh.authorizedKeys.keys = [
         # win desktop

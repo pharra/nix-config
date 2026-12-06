@@ -62,6 +62,10 @@ in {
             mac = "9c:52:f8:8e:dd:d8";
             ip = "192.168.29.2";
             hostname = "zed";
+            # 只有打了这个 tag 的机器才会收到下面的 iPXE 引导（见 boot.dhcpBoot）。
+            # 其他机器（例如 pixiecore 引导的 bare）由 pixiecore 的 proxyDHCP 应答，
+            # 两个引导应答者不能同时服务同一台机器。
+            tags = ["zednet"];
           }
         ];
 
@@ -74,8 +78,8 @@ in {
           };
           dhcpMatch = ["set:ipxe,175"];
           dhcpBoot = [
-            "tag:!ipxe,snponly.efi"
-            "tag:ipxe,boot.ipxe"
+            "tag:zednet,tag:!ipxe,snponly.efi"
+            "tag:zednet,tag:ipxe,boot.ipxe"
           ];
         };
         masquerade = "no";

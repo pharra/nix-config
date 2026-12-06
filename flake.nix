@@ -110,6 +110,11 @@
       url = "github:pharra/zed-launcher";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    guesthouse = {
+      url = "github:ruxnhq/guesthouse";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # The `outputs` function will return all the build results of the flake.
