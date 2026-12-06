@@ -88,7 +88,7 @@
     };
 
     denial = {
-      url = "github:pharra/denial";
+      url = "github:denialwm/denial";
     };
 
     waydroid-nvidia-nix = {
@@ -97,7 +97,7 @@
     };
 
     babry = {
-      url = "github:pharra/babry";
+      url = "github:kregonia/babry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
