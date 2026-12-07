@@ -13,16 +13,7 @@ with lib; let
   vscodeGnomeKeyring = pkgs.symlinkJoin {
     name = "vscode-gnome-keyring";
     paths = [
-      (pkgs.vscode.overrideAttrs
-        (finalAttrs: previousAttrs: {
-          postFixup =
-            previousAttrs.postFixup
-            + ''
-              patchelf \
-                --add-needed ${lib.getLib pkgs.openssl}/lib/libssl.so.3 \
-                $out/lib/vscode/resources/app/node_modules.asar.unpacked/@github/copilot-sdk-linux-x64/prebuilds/linux-x64/runtime.node
-            '';
-        }))
+      pkgs.vscode
     ];
     nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
