@@ -14,13 +14,13 @@
 }:
 stdenv.mkDerivation rec {
   pname = "waywallen-display-kde";
-  version = "0.4.6";
+  version = "0.4.9";
 
   src = fetchFromGitHub {
     owner = "waywallen";
     repo = "waywallen-display";
     rev = "v${version}";
-    hash = "sha256-N0V/+g81hKJQGN17a9FJAAEeoIP8nZLoLL0655eQyBI=";
+    hash = "sha256-7dpYgLIuMGd2ZvO8fgrnmARJ+HFI1aG3YMd0QCWEbt0=";
   };
 
   nativeBuildInputs = [

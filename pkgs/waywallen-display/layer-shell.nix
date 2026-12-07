@@ -13,16 +13,16 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "waywallen-display-layer-shell";
-  version = "0.4.6";
+  version = "0.4.9";
 
   src = fetchFromGitHub {
     owner = "waywallen";
     repo = "waywallen-display";
     rev = "v${version}";
-    hash = "sha256-N0V/+g81hKJQGN17a9FJAAEeoIP8nZLoLL0655eQyBI=";
+    hash = "sha256-7dpYgLIuMGd2ZvO8fgrnmARJ+HFI1aG3YMd0QCWEbt0=";
   };
 
-  cargoHash = "sha256-nJpt4OLviljzSHQPXtziT+0+jLmOrJ8RXZpIsfHCChk=";
+  cargoHash = "sha256-Hmx8/tVip2MUC7BxDFk0WNg2CtMUU54p8NjTHuKIQec=";
   cargoBuildFlags = [
     "--bin"
     "waywallen-layer-shell"
