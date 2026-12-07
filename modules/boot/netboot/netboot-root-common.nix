@@ -1,7 +1,4 @@
-# boot-over-nfs / boot-over-nvmf 共用的网络启动骨架。
-# 两个模块里的 initrd 网络选项、wait-online、initrd 里的 systemd-networkd 接管、
-# 阶段 2 的 networkd 接管、以及"等对端可达"的 oneshot 服务原本逐字相同（约 50 行），
-# 抽到这里，避免以后只改一处。
+# Shared initrd and stage-2 networking for remote-root modules.
 #
 # 注意：这是普通 .nix 文件，不在 modules/default.nix 的清单里，所以不会被当成模块加载。
 {
@@ -34,13 +31,13 @@
   # 选项：network.dhcp
   networkOption = {
     dhcp = lib.mkOption {
-      type = lib.types.str;
+      type = lib.types.enum ["ipv4" "ipv6" "yes" "no"];
       default = "ipv4";
       description = "DHCP configuration (ipv4, ipv6, yes, no).";
     };
   };
 
-  # 配置：initrd 里的 systemd-networkd（wait-online + 每个接口一个 network 文件）
+  # Initrd systemd-networkd: wait for all configured interfaces to become routable.
   initrdNetwork = cfg: {
     enable = true;
     wait-online = {
@@ -53,19 +50,19 @@
         networkConfig.DHCP = cfg.network.dhcp;
         linkConfig.RequiredForOnline = "routable";
       })
-    cfg.interface);
+    (lib.unique cfg.interface));
   };
 
-  # 配置：阶段 2 的 systemd-networkd（接管已经配好的接口）
+  # Stage-2 systemd-networkd: retain the initrd addresses.
   stage2Network = cfg:
     lib.listToAttrs (map (iface:
       lib.nameValuePair "40-${iface}" {
         matchConfig.Name = iface;
         networkConfig.KeepConfiguration = "yes";
       })
-    cfg.interface);
+    (lib.unique cfg.interface));
 
-  # 配置：initrd 里等对端可达的 oneshot 服务
+  # Wait for one storage peer before the root device is mounted.
   ensureNetwork = {peerAddress}: {
     enable = true;
     before = ["network-online.target"];
@@ -79,11 +76,36 @@
     };
   };
 
-  # 配置：initrd 里 systemd 的基本项（两个模块只有 initrdBin 多寡不同）
+  # Common initrd tools and a single network-root composition point.
   initrdSystemd = {extraInitrdBin ? []}: {
     emergencyAccess = true;
     initrdBin =
       [pkgs.iproute2 pkgs.pciutils pkgs.dnsutils pkgs.util-linux pkgs.coreutils pkgs.iputils]
       ++ extraInitrdBin;
+  };
+
+  networkRootConfig = {
+    cfg,
+    peers,
+    extraInitrdBin ? [],
+    extraKernelModules ? [],
+  }: {
+    boot.kernelParams = cfg.boot.extraKernelParams;
+    boot.initrd = {
+      network.flushBeforeStage2 = false;
+      kernelModules = lib.mkAfter (cfg.boot.kernelModules ++ extraKernelModules);
+      systemd =
+        (initrdSystemd {inherit extraInitrdBin;})
+        // {
+          services = lib.listToAttrs (map (
+              peer:
+                lib.nameValuePair "ensure-network-${peer.name}" (ensureNetwork {peerAddress = peer.address;})
+            )
+            peers);
+          network = initrdNetwork cfg;
+        };
+      services.resolved.enable = true;
+    };
+    systemd.network.networks = stage2Network cfg;
   };
 }

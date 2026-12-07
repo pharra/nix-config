@@ -10,7 +10,6 @@
 
   nixosSystem = import ./nixosSystem.nix;
   # 模块清单：显式写在各目录的 default.nix 里（不再用目录自动发现）
-  netboot = import ../modules/boot/netboot/netboot.nix {inherit lib;};
   variants = import ./variants.nix {inherit lib;};
 
   # 模块清单（显式）：modules/default.nix；variant 的用户配置现在也在 modules/ 里
@@ -64,42 +63,49 @@
     inherit username NixVirt inputs;
   };
 
-  mkZedGuest = import ../modules/boot/netboot/mkZedGuest.nix {
-    inherit nixosSystem common-nixos-modules commonSpecialArgs netboot variants;
+  # 机器与网络启动 guest 共用这一套系统装配：nixpkgs、公共模块、variant 和 specialArgs。
+  mkConfiguredSystem = {
+    system,
+    nixos-modules,
+    variant ? "base",
+    extraModules ? [],
+    specialArgs ? {},
+  }:
+    nixosSystem {
+      inherit nixpkgs system;
+      specialArgs = commonSpecialArgs // specialArgs;
+      nixos-modules =
+        nixos-modules
+        ++ common-nixos-modules
+        ++ [(variants.nixosModule variant)]
+        ++ extraModules;
+    };
+
+  # 在宿主机求值中创建网络启动 guest；host-specific 组合留给调用方。
+  mkGuestSystem = import ../modules/boot/netboot/mkGuestSystem.nix {
+    inherit mkConfiguredSystem;
   };
 
-  # 通用版：给宿主机里实例化任意机器（这里给 pixiecore-host 喂 bare）
-  mkNetbootSystem = import ../modules/boot/netboot/mkNetbootSystem.nix {
-    inherit nixosSystem common-nixos-modules commonSpecialArgs variants;
-  };
+  machines = import ../hosts/machines.nix {inherit mkGuestSystem;};
 
-  machines = import ../hosts/machines.nix {inherit inputs netboot mkZedGuest mkNetbootSystem;};
-
-  stable_args = {inherit nixpkgs;};
-
-  # 一台机器一个配置：桌面是 hosts/machines.nix 里的一个值（desktop），不再是配置名后缀
+  # 生成构建/部署配置；部署目标可通过 hostname 与配置名分离。
   mkMachine = machine:
-    nixosSystem ({
-        nixos-modules =
-          machine.nixos-modules
-          ++ common-nixos-modules
-          ++ [
-            (variants.nixosModule machine.desktop)
-            {
-              _module.args.nixinate = {
-                host = machine.hostname or machine.name;
-                sshUser = username;
-                buildOn = "local"; # valid args are "local" or "remote"
-                substituteOnTarget = true; # if buildOn is "local" then it will substitute on the target, "-s"
-              };
-            }
-          ];
-        inherit (machine) system;
-      }
-      // stable_args
-      // {
-        specialArgs = commonSpecialArgs // (machine.specialArgs or {});
-      });
+    mkConfiguredSystem {
+      inherit (machine) system;
+      nixos-modules = machine.nixos-modules;
+      variant = machine.desktop;
+      extraModules = [
+        {
+          _module.args.nixinate = {
+            host = machine.hostname or machine.name;
+            sshUser = username;
+            buildOn = "local"; # valid args are "local" or "remote"
+            substituteOnTarget = true; # if buildOn is "local" then it will substitute on the target, "-s"
+          };
+        }
+      ];
+      specialArgs = machine.specialArgs or {};
+    };
 
   nixosConfigurations = builtins.listToAttrs (map (machine: {
       inherit (machine) name;

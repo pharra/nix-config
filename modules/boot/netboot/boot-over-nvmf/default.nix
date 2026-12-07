@@ -51,7 +51,7 @@ in {
       iscsi = {
         enable = mkOption {
           type = types.bool;
-          default = true;
+          default = false;
           description = "Enable iSCSI boot.";
         };
 
@@ -80,51 +80,48 @@ in {
     };
   };
 
-  config = mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = cfg.nvmf.enable || cfg.iscsi.enable;
-        message = "services.nvmf-root: at least one of nvmf.enable or iscsi.enable must be true.";
-      }
-    ];
+  config = mkIf cfg.enable (lib.mkMerge [
+    (netboot.networkRootConfig {
+      inherit cfg;
+      peers =
+        lib.optionals cfg.nvmf.enable [
+          {
+            name = "nvmf";
+            address = cfg.nvmf.address;
+          }
+        ]
+        ++ lib.optionals cfg.iscsi.enable [
+          {
+            name = "iscsi";
+            address = cfg.iscsi.discoveryAddress;
+          }
+        ];
+    })
+    {
+      assertions = [
+        {
+          assertion = cfg.nvmf.enable || cfg.iscsi.enable;
+          message = "services.nvmf-root: at least one of nvmf.enable or iscsi.enable must be true.";
+        }
+      ];
 
-    boot = {
-      kernelParams = cfg.boot.extraKernelParams;
-    };
+      boot.nvmf = lib.mkIf cfg.nvmf.enable {
+        enable = true;
+        address = cfg.nvmf.address;
+        port = cfg.nvmf.port;
+        target = cfg.nvmf.target;
+        type = cfg.nvmf.transport;
+      };
 
-    # Configure NVMf module
-    boot.nvmf = lib.mkIf cfg.nvmf.enable {
-      enable = true;
-      address = cfg.nvmf.address;
-      port = cfg.nvmf.port;
-      target = cfg.nvmf.target;
-      type = cfg.nvmf.transport;
-    };
+      boot.iscsi-root = lib.mkIf cfg.iscsi.enable {
+        name = cfg.iscsi.initiatorName;
+        discoverPortal = cfg.iscsi.discoveryAddress;
+        target = cfg.iscsi.targetName;
+      };
 
-    # Configure iSCSI module
-    boot.iscsi-root = lib.mkIf cfg.iscsi.enable {
-      name = cfg.iscsi.initiatorName;
-      discoverPortal = cfg.iscsi.discoveryAddress;
-      target = cfg.iscsi.targetName;
-    };
-
-    boot.initrd = {
-      kernelModules = cfg.boot.kernelModules;
-      systemd =
-        (netboot.initrdSystemd {})
-        // {
-          services = {
-            ensure-network-nvmf = netboot.ensureNetwork {peerAddress = cfg.nvmf.address;};
-          };
-          network = netboot.initrdNetwork cfg;
-        };
-      services.resolved.enable = true;
-    };
-
-    systemd.network.networks = netboot.stage2Network cfg;
-
-    environment.systemPackages = with pkgs;
-      lib.optionals cfg.nvmf.enable [nvme-cli]
-      ++ lib.optionals cfg.iscsi.enable [openiscsi];
-  };
+      environment.systemPackages = with pkgs;
+        lib.optionals cfg.nvmf.enable [nvme-cli]
+        ++ lib.optionals cfg.iscsi.enable [openiscsi];
+    }
+  ]);
 }

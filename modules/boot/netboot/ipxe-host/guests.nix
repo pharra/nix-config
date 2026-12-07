@@ -9,17 +9,15 @@ in
   mapAttrs (
     name: guestCfg: let
       guestSystem = guestCfg.system;
-      kernelParams = [
-        "init=${guestSystem.config.system.build.toplevel}/init"
-        "${toString guestSystem.config.boot.kernelParams}"
-      ];
+      artifacts = import ../boot-artifacts.nix {system = guestSystem;};
     in {
-      inherit guestSystem kernelParams;
+      inherit guestSystem;
+      kernelParams = ["init=${artifacts.init}"] ++ artifacts.kernelParams;
       inherit (guestCfg) macs;
       kernelUrl = "${name}/bzImage";
       initrdUrl = "${name}/initrd";
-      kernelPath = guestSystem.config.system.build.kernel + "/bzImage";
-      initrdPath = guestSystem.config.system.build.initialRamdisk + "/initrd";
+      kernelPath = artifacts.kernel;
+      initrdPath = artifacts.initrd;
     }
   )
   cfg.nfs.guests

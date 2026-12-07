@@ -1,13 +1,25 @@
-# 网络启动宿主侧：生成给 zed 用的 guest 系统，并用 iPXE + NFS 把它引导起来。
-# 完整链路见 modules/boot/netboot/README.md（注意当前 services.pharra.ipxe-host.nfs.enable = false）。
+# 网络启动宿主侧：配置 iPXE/NFS 与 Pixiecore guest。
+# 完整拓扑见 ./network-boot.md（可复用模块的接口见 modules/boot/netboot/README.md）。
 {
   lib,
-  nixpkgs,
-  mkZedGuest,
+  mkGuestSystem,
   ...
 }:
 with lib; let
-  zedGuestSystem = mkZedGuest {inherit nixpkgs;};
+  # 裸机（bare）的 MAC；未登记的客户端不会收到 Pixiecore 引导应答。
+  bareMacs = ["58:47:ca:79:85:1c"];
+  bareSystem = mkGuestSystem {
+    hostModule = ../../hosts/bare;
+  };
+
+  zedGuestSystem = mkGuestSystem {
+    hostModule = ../zed;
+    variant = "kde";
+    extraModules = [
+      ../zed/network-boot/nfs-root.nix
+      ../zed/network-boot/nvmf-root.nix
+    ];
+  };
 in {
   # Enable iPXE host to serve zed guest system via NFS
   services.pharra.ipxe-host = {
@@ -28,6 +40,15 @@ in {
           iscsi-target = "iqn.2016-06.io.spdk:zednetefi";
         }
       ];
+    };
+  };
+
+  # 地址由 dnsmasq 分配；Pixiecore 只为 guests 中登记的 MAC 提供引导信息。
+  services.pharra.pixiecore-host = {
+    enable = false;
+    guests.bare = {
+      system = bareSystem;
+      macs = bareMacs;
     };
   };
 

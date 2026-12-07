@@ -1,4 +1,4 @@
-# 纯内存机器（配置名 bare）：没有磁盘，所有东西都在内存里，关机即清空。
+# 纯内存网络启动 guest（hostname bare）：没有磁盘，所有东西都在内存里，关机即清空。
 #
 # 文件系统布局来自 nixpkgs 的 installer/netboot 格式：
 #   /                tmpfs

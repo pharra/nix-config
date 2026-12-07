@@ -1,22 +1,8 @@
 # 服务器：ZFS 存储 + SPDK/NVMF 网络盘 + 一批容器服务；同时是 zed 网络启动（zed_net）的宿主侧。
 # 配置名：homelab（desktop = base）。
 # 启用的功能：见本文件与 ./hardware-configuration.nix 里的 services.pharra / hardware.* enable 项；
-# libvirt 客机在 ./nixvirt；NFS/NVMF 导出给 guest 的部分在 modules/boot/netboot/netboot.nix 与 mkZedGuest.nix。
-{
-  config,
-  mkNetbootSystem,
-  nixpkgs,
-  ...
-}: let
-  # 裸机（bare）的网卡 MAC，例如 ["52:54:00:12:34:56"]（qemu 默认网卡就是它）。
-  # 填上之后 homelab 的 pixiecore 才会应答这台机器；留空 = 不引导任何机器
-  # （pixiecore 对没登记的 MAC 完全不出声，所以留空是安全的）。
-  bareMacs = ["58:47:ca:79:85:1c"];
-  bareSystem = mkNetbootSystem {
-    inherit nixpkgs;
-    host = ../../hosts/bare;
-  };
-in {
+# libvirt 客机在 ./nixvirt；网络启动服务在 homelab 配置，guest 专属选项由对应 host 模块提供。
+{config, ...}: {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
@@ -43,16 +29,6 @@ in {
     virtualisation.enable = true;
     azure-tools.enable = true;
     archlinux.enable = true;
-
-    # 用 pixiecore 给裸机（bare）做 PXE 引导：地址由 dnsmasq 分配，
-    # pixiecore 只补引导信息，且只应答下面 guests 里列出的 MAC。
-    pixiecore-host = {
-      enable = false;
-      guests.bare = {
-        system = bareSystem;
-        macs = bareMacs;
-      };
-    };
   };
 
   # for Nvidia GPU

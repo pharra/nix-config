@@ -1,8 +1,8 @@
 # nix-config
 
-pharra 的 NixOS 配置：一个 flake 管多台机器 × 多个桌面变体。
+pharra 的 NixOS 配置：一个 flake 管多台机器、独立启动配置与多个桌面变体。
 
-**一台机器一个配置**（共 6 个），桌面是 `hosts/machines.nix` 里的一个值（`desktop`）。
+主要构建/部署配置见下表；`zed_net` 是 zed 的独立网络根启动配置，`bare` 则由 homelab 作为 Pixiecore guest 内部生成，不单独列为机器配置。另有 `denial_example` 示例配置。
 
 ## 配置矩阵
 
@@ -12,11 +12,11 @@ pharra 的 NixOS 配置：一个 flake 管多台机器 × 多个桌面变体。
 | `azure_arm` | Azure 虚拟机（aarch64） | `base` |
 | `gs65` | MSI GF65（hostname 是 `nix65`） | `kde` |
 | `zed` | 主力机：i5-13600KF + RTX 4090 | `denial` |
-| `zed_net` | 同 zed，但从 NVMF/iSCSI 网络盘启动 | `kde` |
+| `zed_net` | 同 zed，但从 NVMF/iSCSI 网络盘启动 | `denial` |
 | `homelab` | 服务器：ZFS + SPDK/NVMF + 一堆容器服务 | `base` |
 
 `desktop` 的可选值定义在 `lib/variants.nix`（`base`/`kde`/`cosmic`/`wm`/`denial`）。
-换桌面 = 改 `hosts/machines.nix` 里那一行，然后 `nixos-rebuild switch --flake .#<机器名>`。
+换桌面 = 改 `hosts/machines.nix` 里那一行，然后 `nixos-rebuild switch --flake .#<配置名>`。
 
 ## 目录结构
 
@@ -24,7 +24,7 @@ pharra 的 NixOS 配置：一个 flake 管多台机器 × 多个桌面变体。
 | --- | --- |
 | `flake.nix` | 只放 inputs 与输出装配（`nixosConfigurations` / `apps` / `packages` / `formatter`） |
 | `lib/` | 装配逻辑：`default.nix`（上下文与配置生成）、`variants.nix`（desktop 变体表）、`nixosSystem.nix` |
-| `hosts/` | 每台机器一个目录（硬件、磁盘、网络、host 专属开关）；`hosts/machines.nix` 是机器清单（纯数据） |
+| `hosts/` | 每台机器一个目录（硬件、磁盘、网络、host 专属开关）；`hosts/machines.nix` 是构建/部署配置清单（纯数据） |
 | `modules/` | 通用 NixOS 模块，分 7 个域，显式清单（见下）；桌面变体的系统配置与 hjem 用户配置写在同一模块里 |
 | `services/` | 容器化服务（compose2nix 生成），由 `hosts/homelab` 导入；公共 podman 运行时在 `services/podman-runtime.nix` |
 | `pkgs/` + `overlays/` + `overlay.nix` | 自定义包与 overlay |
@@ -48,12 +48,12 @@ pharra 的 NixOS 配置：一个 flake 管多台机器 × 多个桌面变体。
 ```
 flake.nix                          只装配输出（nixosConfigurations / apps / packages / formatter）
   └─ lib/default.nix               上下文：common-nixos-modules、commonSpecialArgs、variants、secrets 路径
-       ├─ hosts/machines.nix       机器清单（纯数据）：name / system / desktop / nixos-modules
+       ├─ hosts/machines.nix       构建/部署配置清单（纯数据）：name / system / desktop / nixos-modules
        ├─ lib/variants.nix         desktop 变体表（每个 variant 一个 NixOS 模块，内含 hjem 用户配置）
-       ├─ modules/boot/netboot/    网络启动能力：模块 + netboot.nix + mkZedGuest.nix + 说明
+       ├─ modules/boot/netboot/    通用网络启动能力与 guest system 工厂
        ├─ modules/<域>/<名字>/     显式清单，按 enable 开关生效
        └─ secrets/                 sops-nix
-  → 展开成 6 个配置（一台机器一个）
+  → 展开成表中的构建/部署配置；homelab 内的 netboot guests 由同一装配入口生成
 ```
 
 每个配置由四层叠出来，找"某个设置是谁设的"就按这个顺序：
@@ -113,7 +113,7 @@ nix run .#gs65
 nix build .#packages.x86_64-linux.azure-x64
 ```
 
-`nix run .#<机器名>` 的可用名字 = 6 个机器名，外加对应的 `<机器名>-dry-run`。
+`nix run .#<配置名>` 的可用名字 = 上表配置名与 `denial_example`，外加对应的 `<配置名>-dry-run`。
 
 ## 加东西怎么加
 
@@ -167,8 +167,8 @@ nix build .#packages.x86_64-linux.azure-x64
 
 另外：
 
-- `services/nfs-root`（`boot/boot-over-nfs`）在 6 个配置里都是关的，但 homelab 上的 zed guest
-  在用它（`modules/boot/netboot/mkZedGuest.nix`），不是死代码
+- `services/nfs-root`（`boot/netboot/boot-over-nfs`）在主机配置里默认关闭，但 homelab 组装的 zed guest
+  会显式导入 `hosts/zed/network-boot/nfs-root.nix`，不是死代码
 
 ## CI
 

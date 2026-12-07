@@ -1,14 +1,9 @@
-# 机器清单（显式表）：一行一台机器，桌面是一个值（desktop）。
-# 加机器 = 建 hosts/<name>/ + 这里加一条；换桌面 = 改这里的 desktop 一行。
+# 独立构建/部署配置（显式表）：一行一个 flake 配置；同一 host 可有不同启动方案。
+# 加配置 = 建 hosts/<name>/ + 这里加一条；换桌面 = 改这里的 desktop 一行。
 #
 # 这个文件只放数据：name / system / desktop / hostname（部署地址）/ nixos-modules / specialArgs。
 # 装配逻辑在 lib/default.nix；desktop 的可选值与含义见 lib/variants.nix。
-{
-  inputs,
-  netboot,
-  mkZedGuest,
-  mkNetbootSystem,
-}: [
+{mkGuestSystem}: [
   # azure 云主机（同一份配置，两个架构）
   {
     name = "azure";
@@ -54,7 +49,7 @@
     ];
   }
 
-  # 同一台 zed，但从 NVMF/iSCSI 网络盘启动（链路见 modules/boot/netboot/README.md）
+  # 同一台 zed，但由 host-specific 模块选择 NVMF + iSCSI 网络启动
   {
     name = "zed_net";
     system = "x86_64-linux";
@@ -62,8 +57,8 @@
     hostname = "zed";
     nixos-modules = [
       ./zed
-      (netboot.nvmfRoot {iscsi = netboot.iscsiBoot;})
-      netboot.efiFromIscsi
+      ./zed/network-boot/nvmf-root.nix
+      ./zed/network-boot/iscsi-root.nix
     ];
   }
 
@@ -76,23 +71,9 @@
       ./homelab
     ];
     specialArgs = {
-      inherit (inputs) nixpkgs;
-      # 生成在 homelab 上运行的 zed guest 系统（NFS 启动）
-      inherit mkZedGuest;
-      # 生成 bare 的 netboot 系统，喂给 pixiecore
-      inherit mkNetbootSystem;
+      # 生成由 homelab 提供网络启动的系统
+      inherit mkGuestSystem;
     };
-  }
-
-  # 纯内存机器：/ 与 /nix 全在 tmpfs 上，关机即清空（见 hosts/bare/default.nix）。
-  # 由 homelab 上的 pixiecore 网络引导（services.pharra.pixiecore-host）。
-  {
-    name = "bare";
-    system = "x86_64-linux";
-    desktop = "base";
-    nixos-modules = [
-      ./bare
-    ];
   }
 
   # denial example

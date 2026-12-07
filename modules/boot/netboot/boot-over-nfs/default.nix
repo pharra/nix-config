@@ -13,7 +13,6 @@ with lib; let
     if cfg.nfs.transport == "rdma"
     then 20049
     else 2049;
-  primaryPeer = builtins.head cfg.nfs.multipathPeers;
   mountOptions =
     [
       "vers=4.2"
@@ -72,43 +71,34 @@ in {
     };
   };
 
-  config = mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = cfg.nfs.multipathPeers != [];
-        message = "services.nfs-root.nfs.multipathPeers must have at least one client/server pair.";
-      }
-    ];
-
-    boot = {
-      loader = {
-        efi.canTouchEfiVariables = lib.mkForce false;
-        systemd-boot.graceful = true;
+  config = mkIf cfg.enable (lib.mkMerge [
+    (netboot.networkRootConfig {
+      inherit cfg;
+      peers = lib.optional (cfg.nfs.multipathPeers != []) {
+        name = "nfs";
+        address = (builtins.head cfg.nfs.multipathPeers).serverIp;
       };
-      supportedFilesystems = ["nfs"];
-      kernelParams = cfg.boot.extraKernelParams;
+      extraInitrdBin = [pkgs.nfs-utils];
+      extraKernelModules = lib.optional (cfg.nfs.transport == "rdma") "xprtrdma";
+    })
+    {
+      assertions = [
+        {
+          assertion = cfg.nfs.multipathPeers != [];
+          message = "services.nfs-root.nfs.multipathPeers must have at least one client/server pair.";
+        }
+      ];
 
-      initrd = {
+      boot = {
+        loader = {
+          efi.canTouchEfiVariables = lib.mkForce false;
+          systemd-boot.graceful = true;
+        };
         supportedFilesystems = ["nfs"];
-        kernelModules =
-          lib.mkAfter (cfg.boot.kernelModules
-            ++ lib.optional (cfg.nfs.transport == "rdma") "xprtrdma");
-        systemd =
-          (netboot.initrdSystemd {extraInitrdBin = [pkgs.nfs-utils];})
-          // {
-            services = {
-              ensure-network-nfs = netboot.ensureNetwork {peerAddress = primaryPeer.serverIp;};
-            };
-            network = netboot.initrdNetwork cfg;
-          };
-        services.resolved.enable = true;
+        initrd.supportedFilesystems = ["nfs"];
       };
-    };
 
-    systemd.network.networks = netboot.stage2Network cfg;
-
-    fileSystems = let
-      multipathFileSystems = lib.listToAttrs (lib.imap0 (_idx: peer:
+      fileSystems = lib.listToAttrs (lib.imap0 (_idx: peer:
         lib.nameValuePair "/nix" {
           device = "${peer.serverIp}:${cfg.nfs.rootPath}";
           fsType = "nfs";
@@ -116,7 +106,6 @@ in {
           options = mountOptions ++ ["clientaddr=${peer.clientIp}"];
         })
       cfg.nfs.multipathPeers);
-    in
-      multipathFileSystems;
-  };
+    }
+  ]);
 }
