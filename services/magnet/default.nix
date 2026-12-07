@@ -14,8 +14,8 @@
       "TZ" = "Asia/Shanghai";
     };
     volumes = [
-      "/home/wf/Data/magnet/data:/app/data:rw"
-      "/home/wf/Data/magnet/logs:/app/logs:rw"
+      "/share/repo/magnet/data:/app/data:rw"
+      "/share/repo/magnet/logs:/app/logs:rw"
       "/share/torrents:/share/torrents:rw"
     ];
     ports = [
