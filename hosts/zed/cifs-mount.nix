@@ -43,7 +43,21 @@ _: {
       target = "nqn.2016-06.io.spdk:fluent";
       type = "rdma";
     }
+
+    # oct drive for guesthouse vm
+    {
+      name = "oct";
+      address = "192.168.29.1";
+      target = "nqn.2016-06.io.spdk:oct";
+      type = "rdma";
+    }
   ];
+
+  services.udev.extraRules = ''
+    # OCT NVMe drives
+    SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_SERIAL}=="SPDK_OCT1_001_1", OWNER="1000", MODE="0600"
+    SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_SERIAL}=="SPDK_OCT1_001_2", OWNER="1000", MODE="0600"
+  '';
 
   fileSystems."/fluent" = {
     device = "192.168.29.1:/share";
