@@ -174,17 +174,16 @@ in {
       yubikey-personalization # CLI tools for configuring YubiKey
       yubikey-manager # Manage YubiKey settings
       yubioath-flutter # GUI for managing YubiKey
-      yubikey-agent
       libfido2 # Support for FIDO2/WebAuthn
       opensc # Smart card support
-      gnupg # If using GPG with YubiKey
       pcsclite
 
       # bilibili
       bilibili
 
-      # dsh
-      deepseek-harness
+      # Desktop development and model tools
+      git-lfs
+      python314
 
       # 可写扩展目录的 VS Code；wrapper 强制使用 gnome-keyring。
       vscodeGnomeKeyring

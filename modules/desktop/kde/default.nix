@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  username,
   ...
 }:
 with lib; let
@@ -15,14 +14,15 @@ in {
   };
 
   config = mkIf cfg.enable {
-    programs = {
-      dconf.enable = true;
-      kdeconnect.enable = true;
-    };
+    programs.kdeconnect.enable = true;
+    programs.kde-pim.enable = false;
 
     services = {
       displayManager.plasma-login-manager.enable = true; # Display Manager
       desktopManager.plasma6.enable = true; # Window Manager
+      # nixpkgs enables these accessibility services by default; disable their package roots here.
+      orca.enable = lib.mkForce false;
+      speechd.enable = lib.mkForce false;
       # displayManager.autoLogin = {
       #   enable = true;
       #   user = "${username}";
@@ -37,24 +37,7 @@ in {
     };
 
     environment.systemPackages = with pkgs; [
-      kdePackages.kirigami
-
-      kdePackages.qtwebsockets
-      kdePackages.qtwebengine
-      kdePackages.qtwebchannel
-      kdePackages.qtmultimedia
-      kdePackages.qtdeclarative
-
-      kdePackages.discover # Optional: Install if you use Flatpak or fwupd firmware update sevice
       kdePackages.kcalc # Calculator
-      kdePackages.kcharselect # Tool to select and copy special characters from all installed fonts
-      kdePackages.kcolorchooser # A small utility to select a color
-      kdePackages.kolourpaint # Easy-to-use paint program
-      kdePackages.ksystemlog # KDE SystemLog Application
-      kdiff3 # Compares and merges 2 or 3 files or directories
-      kdePackages.isoimagewriter # Optional: Program to write hybrid ISO files onto USB disks
-      kdePackages.partitionmanager # Optional Manage the disk devices, partitions and file systems on your computer
-      hardinfo2 # System information and benchmarks for Linux systems
       haruna # Open source video player built with Qt/QML and libmpv
       waywallen-display-kde
       wayland-utils # Wayland utilities
@@ -65,6 +48,12 @@ in {
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
       kwallet-pam # 不需要 kwallet 的 PAM 解锁，gnome-keyring 已由 PAM 解锁
       kwalletmanager # 不需要 KWallet GUI
+      elisa
+      khelpcenter
+      krdp
+      plasma-keyboard
+      qtvirtualkeyboard
+      union
     ];
 
     xdg.portal.config = {

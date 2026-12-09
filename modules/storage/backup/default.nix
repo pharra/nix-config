@@ -4,6 +4,7 @@
 {
   config,
   lib,
+  pkgs,
   username,
   ...
 }:
@@ -39,6 +40,8 @@ in {
   };
 
   config = mkIf cfg.enable {
+    environment.systemPackages = optionals (hasPrefix "rclone:" cfg.repository) [pkgs.rclone];
+
     # 密码文件由能力自己声明，host 里不用再写
     sops.secrets.restic_password = {
       sopsFile = ./restic_password;

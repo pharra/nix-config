@@ -137,20 +137,15 @@ in {
       curl
       lshw
       git # used by nix flakes
-      git-lfs # used by huggingface models
       fastfetch
       pv
       pciutils # lspci
       usbutils # lsusb
       nvme-cli # nvme tools
-      rclone
       bc
       nh
       jq
       unzip
-
-      # dev tools
-      python314
     ];
 
     security.pam.loginLimits = [
