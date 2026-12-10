@@ -28,7 +28,7 @@
       "https://1.1.1.1/dns-query"
     ];
     nameserver-policy = {
-      "geosite:cn" = [
+      "rule-set:domain-cn" = [
         "https://223.5.5.5/dns-query"
       ];
     };
