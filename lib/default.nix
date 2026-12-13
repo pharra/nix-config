@@ -43,7 +43,6 @@
       }
       inputs.babry.nixosModules.default
       inputs.droidloom.nixosModules.default
-      inputs.zed-launcher.nixosModules.default
       inputs.guesthouse.nixosModules.default
     ]
     ++ (builtins.attrValues modules)

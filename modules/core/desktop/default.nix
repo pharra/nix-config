@@ -200,9 +200,6 @@ in {
       tunMode.enable = true; # enable tun mode
     };
 
-    # zed-launcher is a umu-launcher gui for Linux
-    services.zed-launcher.enable = true;
-
     hardware.gpgSmartcards.enable = true;
 
     services = {

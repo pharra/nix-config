@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796445630,
-        "narHash": "sha256-BjRK6WW/rnxfcNHUjMEay+gJIc5QUbgX5RC6v2OjrL4=",
+        "lastModified": 1797086697,
+        "narHash": "sha256-Dv/XWSICSwt/3IaeDrpmwfjl6u2bKx7bxYBdG4S/P8c=",
         "owner": "kregonia",
         "repo": "babry",
-        "rev": "777270c7c2970343848b69a1852907521fcffabb",
+        "rev": "33fb9da5318717aa7d74acfcf09b598b7120ce89",
         "type": "github"
       },
       "original": {
@@ -44,16 +44,16 @@
       "inputs": {
         "denialApps": "denialApps",
         "denialPlugins": "denialPlugins",
-        "gpuiTouch": "gpuiTouch",
+        "gpui": "gpui",
         "nixpkgs": "nixpkgs",
         "nixpkgsUnstable": "nixpkgsUnstable"
       },
       "locked": {
-        "lastModified": 1796843939,
-        "narHash": "sha256-xq9pU5XVObtfQ+6DXOWu9CkxIxBBbzJ5FPVYrWNg6MA=",
+        "lastModified": 1797095208,
+        "narHash": "sha256-0GEdiQaXq8OnJ5kcoO8wpE+KBAe/ZoMAJTe1+CzmOWc=",
         "owner": "denialwm",
         "repo": "denial",
-        "rev": "86a561c3e37dcffc8101baeaf22a4a40e3a63938",
+        "rev": "b71fe87a53f8fdc8cec63164e7ea28a9a3faf182",
         "type": "github"
       },
       "original": {
@@ -65,17 +65,17 @@
     "denialApps": {
       "flake": false,
       "locked": {
-        "lastModified": 1796519251,
-        "narHash": "sha256-bKT75rg6SoLuXZwQeaPy8zyb5XnboeFqX02TgzICJBU=",
+        "lastModified": 1797083481,
+        "narHash": "sha256-oIjme2UhQ0TDwTmLz73cwkiTa5ZtQnSgWwcJymSsW6M=",
         "owner": "denialwm",
         "repo": "denial-apps",
-        "rev": "8239449fee36432042458e1f82a306ced99994bc",
+        "rev": "a4d55b69f246ca2ead3e03d9f517720a4e0bc356",
         "type": "github"
       },
       "original": {
         "owner": "denialwm",
         "repo": "denial-apps",
-        "rev": "8239449fee36432042458e1f82a306ced99994bc",
+        "rev": "a4d55b69f246ca2ead3e03d9f517720a4e0bc356",
         "type": "github"
       }
     },
@@ -103,11 +103,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796846672,
-        "narHash": "sha256-Kz7qFw8fuFljxtTsw1CzSHTKetfPS5Dsyq+T4b8oTh8=",
+        "lastModified": 1797111720,
+        "narHash": "sha256-jYjg/qjm04HFWGUsvS3rIjUX/4enrJcNhBJ6IaHDWtk=",
         "owner": "AvengeMedia",
         "repo": "dms-plugin-registry",
-        "rev": "a0ce41b66b4f5ae7790bd48aa506f74465684232",
+        "rev": "abaffb9ac9797c0c5a9aa53f5d652dd9e2ef0114",
         "type": "github"
       },
       "original": {
@@ -170,20 +170,20 @@
         "type": "github"
       }
     },
-    "gpuiTouch": {
+    "gpui": {
       "flake": false,
       "locked": {
-        "lastModified": 1796519251,
-        "narHash": "sha256-4y4pEHB4sCK95B0jDKKnah2kkMdb45VfItumIONrsS8=",
+        "lastModified": 1796852075,
+        "narHash": "sha256-/WQPIOPBWQe4m6W+wBDNbOz5Gl9lwz4mstu4WistkC0=",
         "owner": "denialwm",
-        "repo": "gpui-touch",
-        "rev": "a7c2be83b779af7c6213243820df0a3feb78cdaf",
+        "repo": "gpui",
+        "rev": "47e020d4be8b5e015a4564ac9ad4afd7c0ad6929",
         "type": "github"
       },
       "original": {
         "owner": "denialwm",
-        "repo": "gpui-touch",
-        "rev": "a7c2be83b779af7c6213243820df0a3feb78cdaf",
+        "repo": "gpui",
+        "rev": "47e020d4be8b5e015a4564ac9ad4afd7c0ad6929",
         "type": "github"
       }
     },
@@ -194,11 +194,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796868757,
-        "narHash": "sha256-Rd+v1UnbGzak6ZH5Kp8KgWHBYFaFRU5SCzdIzaQ4+gE=",
+        "lastModified": 1797132902,
+        "narHash": "sha256-Ts5rNcm0yP/Gyhk56hsBcmTlqFVi4jdvIzQ6RxEdz4o=",
         "owner": "ruxnhq",
         "repo": "guesthouse",
-        "rev": "0033bc37066f48186198817f8a06106dc5082fbd",
+        "rev": "2d089611b2e67b8e4ff55f5c664125d2b0fd1cff",
         "type": "github"
       },
       "original": {
@@ -274,11 +274,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796785475,
-        "narHash": "sha256-jJp58foFiXcN1+u5uNfvxn5+GL/gi9+PvAY7rDlqvHI=",
+        "lastModified": 1797145849,
+        "narHash": "sha256-uwd6I8MvvfeJkV25SmemOYOtvr/hP6MgiF80Zs6dubg=",
         "owner": "xddxdd",
         "repo": "nix-cachyos-kernel",
-        "rev": "b1a0c978e67b5f91f017e675e1c3a95745c439a0",
+        "rev": "6ee6809bdeb4bd0d6692c2f5cbb33f4846528edf",
         "type": "github"
       },
       "original": {
@@ -387,11 +387,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796754155,
-        "narHash": "sha256-NhUNRA9N4t1xLKhiK/fyTjnCmu8SNDoUJVe7rrRw0gg=",
+        "lastModified": 1797079148,
+        "narHash": "sha256-jDbozjjh6AYtBab0T/fz8mNDbT4oPb7V1wz3XIaxtk4=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "76e5f03029dfcfad3daca73b0818d87b838c54f1",
+        "rev": "dbaa3cd017689b25b77c33159b6bed67818c92d3",
         "type": "github"
       },
       "original": {
@@ -403,11 +403,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "github"
       },
       "original": {
@@ -448,8 +448,7 @@
         "nixpkgs": "nixpkgs_4",
         "preservation": "preservation",
         "sops-nix": "sops-nix",
-        "waydroid-nvidia-nix": "waydroid-nvidia-nix",
-        "zed-launcher": "zed-launcher"
+        "waydroid-nvidia-nix": "waydroid-nvidia-nix"
       }
     },
     "sops-nix": {
@@ -507,26 +506,6 @@
         "owner": "Shiro836",
         "ref": "v0.2.0",
         "repo": "waydroid-nvidia",
-        "type": "github"
-      }
-    },
-    "zed-launcher": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794772820,
-        "narHash": "sha256-7T8kCQJLDcoexIv14aH861fM4X7ZvIAJrEUDfxvO7fs=",
-        "owner": "pharra",
-        "repo": "zed-launcher",
-        "rev": "0f874bfdbca725c2f0e880341c4cde8101046e39",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pharra",
-        "repo": "zed-launcher",
         "type": "github"
       }
     }

@@ -106,11 +106,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    zed-launcher = {
-      url = "github:pharra/zed-launcher";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     guesthouse = {
       url = "github:ruxnhq/guesthouse";
       inputs.nixpkgs.follows = "nixpkgs";
