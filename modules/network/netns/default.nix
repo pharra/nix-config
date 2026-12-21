@@ -4,8 +4,7 @@
   config,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.netns;
 in {
   options.services.pharra.netns = {

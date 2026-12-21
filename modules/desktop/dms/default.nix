@@ -5,8 +5,7 @@
   username,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.dms;
   defaultNiriConfig = ./niri;
   defaultDmsConfig = ./dms;

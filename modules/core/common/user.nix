@@ -6,8 +6,7 @@
   pkgs,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.common;
 in {
   config = mkIf cfg.enable {

@@ -10,8 +10,7 @@
   lib,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.nix-access-token;
 in {
   options.services.pharra.nix-access-token = {

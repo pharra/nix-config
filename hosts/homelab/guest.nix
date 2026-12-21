@@ -5,8 +5,7 @@
   mkGuestSystem,
   ...
 }:
-with lib;
-let
+with lib; let
   # 裸机（bare）的 MAC；未登记的客户端不会收到 Pixiecore 引导应答。
   bareMacs = ["58:47:ca:79:85:1c"];
   bareSystem = mkGuestSystem {

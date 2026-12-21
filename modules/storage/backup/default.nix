@@ -8,8 +8,7 @@
   username,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.backup;
 in {
   options.services.pharra.backup = {

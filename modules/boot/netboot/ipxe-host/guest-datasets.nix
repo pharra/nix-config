@@ -5,8 +5,7 @@
   pkgs,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.ipxe-host;
 in {
   config = mkIf cfg.enable {

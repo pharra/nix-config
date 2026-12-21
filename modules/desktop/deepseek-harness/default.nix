@@ -15,8 +15,7 @@
   username,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.deepseek-harness;
 
   # systemd 的 ExecStart 由 systemd 自己解析引号，escapeShellArgs 生成的写法它认。

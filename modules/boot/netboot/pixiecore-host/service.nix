@@ -4,8 +4,7 @@
   lib,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.pixiecore-host;
 in {
   config = mkIf cfg.enable {

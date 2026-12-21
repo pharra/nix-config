@@ -5,8 +5,7 @@
   username,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.input-method;
 
   wanxiangModel = pkgs.fetchurl {

@@ -52,7 +52,6 @@
           [
             overlays
             inputs.niri-glass.overlays.default
-            inputs.nix-cachyos-kernel.overlays.default
           ]
           ++ builtins.attrValues overlay;
       }

@@ -4,8 +4,7 @@
   username,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.user-group;
 in {
   options = {

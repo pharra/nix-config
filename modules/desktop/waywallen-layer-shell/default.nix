@@ -4,8 +4,7 @@
   pkgs,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.waywallen-layer-shell;
 in {
   options.services.pharra.waywallen-layer-shell.enable =

@@ -1,8 +1,7 @@
 # 选项声明：ipOptions / staticHostOptions / networkOptions 三个子模块选项集，
 # 以及 services.pharra.dhcp-server.* 的入口。
 {lib, ...}:
-with lib;
-let
+with lib; let
   ipOptions = {
     options = {
       enable = mkOption {

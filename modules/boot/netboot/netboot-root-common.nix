@@ -45,22 +45,22 @@
       timeout = 30;
     };
     networks = lib.listToAttrs (map (iface:
-        lib.nameValuePair "40-${iface}-initrd" {
-          matchConfig.Name = iface;
-          networkConfig.DHCP = cfg.network.dhcp;
-          linkConfig.RequiredForOnline = "routable";
-        })
-      (lib.unique cfg.interface));
+      lib.nameValuePair "40-${iface}-initrd" {
+        matchConfig.Name = iface;
+        networkConfig.DHCP = cfg.network.dhcp;
+        linkConfig.RequiredForOnline = "routable";
+      })
+    (lib.unique cfg.interface));
   };
 
   # Stage-2 systemd-networkd: retain the initrd addresses.
   stage2Network = cfg:
     lib.listToAttrs (map (iface:
-        lib.nameValuePair "40-${iface}" {
-          matchConfig.Name = iface;
-          networkConfig.KeepConfiguration = "yes";
-        })
-      (lib.unique cfg.interface));
+      lib.nameValuePair "40-${iface}" {
+        matchConfig.Name = iface;
+        networkConfig.KeepConfiguration = "yes";
+      })
+    (lib.unique cfg.interface));
 
   # Wait for one storage peer before the root device is mounted.
   ensureNetwork = {peerAddress}: {
@@ -77,9 +77,7 @@
   };
 
   # Common initrd tools and a single network-root composition point.
-  initrdSystemd = {
-    extraInitrdBin ? [],
-  }: {
+  initrdSystemd = {extraInitrdBin ? []}: {
     emergencyAccess = true;
     initrdBin =
       [pkgs.iproute2 pkgs.pciutils pkgs.dnsutils pkgs.util-linux pkgs.coreutils pkgs.iputils]

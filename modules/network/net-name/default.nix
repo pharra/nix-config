@@ -3,8 +3,7 @@
   config,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.net-name;
 in {
   options.services.pharra.net-name = {

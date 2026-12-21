@@ -3,8 +3,7 @@
   lib,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.zfs-config;
 in {
   options.services.zfs-config = {

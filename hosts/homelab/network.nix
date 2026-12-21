@@ -5,8 +5,7 @@
   lib,
   ...
 }:
-with lib;
-let
+with lib; let
   interface = {
     eth = "mlx5_0";
     intern = "br1";

@@ -3,8 +3,7 @@
   config,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.hardware.net-sriov;
 in {
   options.hardware.net-sriov = {

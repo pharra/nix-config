@@ -3,8 +3,7 @@
   config,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.virtualisation.vfio;
 in {
   options.virtualisation.vfio = {

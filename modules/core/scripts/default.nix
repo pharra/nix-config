@@ -7,8 +7,7 @@
   pkgs,
   ...
 }:
-with lib;
-let
+with lib; let
   cfg = config.services.pharra.scripts;
 
   gpu = import ./gpu.nix {inherit pkgs;};
