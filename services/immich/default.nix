@@ -14,7 +14,7 @@
 
   # Containers
   virtualisation.oci-containers.containers."immich_machine_learning" = {
-    image = "ghcr.io/immich-app/immich-machine-learning:v3-cuda";
+    image = "ghcr.io/immich-app/immich-machine-learning:v4-cuda";
     volumes = [
       "immich_model-cache:/cache:rw"
     ];
@@ -45,7 +45,7 @@
     ];
   };
   virtualisation.oci-containers.containers."immich_postgres" = {
-    image = "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23";
+    image = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade";
     environmentFiles = [
       config.sops.secrets."immich.env".path
     ];
@@ -107,11 +107,12 @@
     ];
   };
   virtualisation.oci-containers.containers."immich_server" = {
-    image = "ghcr.io/immich-app/immich-server:v3";
+    image = "ghcr.io/immich-app/immich-server:v4";
     environment = {
       "TZ" = "Asia/Shanghai";
     };
     volumes = [
+      "/home/wf/Data/immich/cache:/cache"
       "/etc/localtime:/etc/localtime:ro"
       "/home/wf/Data/immich/geodata:/build/geodata:rw"
       "/home/wf/Data/immich/i18n-iso-countries/langs:/usr/src/app/node_modules/i18n-iso-countries/langs:rw"
