@@ -40,8 +40,8 @@
     # which represents the GitHub repository URL + branch/commit-id/tag.
 
     # Official NixOS package source, using nixos's stable branch by default
-    # nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     # hjem, used for managing user $HOME configuration
     hjem = {
