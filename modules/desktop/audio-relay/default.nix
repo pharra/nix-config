@@ -5,7 +5,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.services.pharra.audio-relay;
 in {
   options.services.pharra.audio-relay = {

@@ -5,7 +5,9 @@
 # Having pkgs default to <nixpkgs> is fine though, and it lets you use short
 # commands such as:
 #     nix-build -A mypackage
-{pkgs ? import <nixpkgs> {}}: let
+{
+  pkgs ? import <nixpkgs> {},
+}: let
   spdk_pkgs = pkgs.callPackage ./pkgs/spdk {};
 in rec {
   inherit (spdk_pkgs) spdk;

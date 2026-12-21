@@ -4,7 +4,8 @@
   username,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.services.pharra.spdk-container;
 in {
   options = {

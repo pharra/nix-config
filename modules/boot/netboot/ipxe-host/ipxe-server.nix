@@ -5,7 +5,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.services.pharra.ipxe-host;
   nfsGuestConfigs = import ./guests.nix {inherit lib cfg;};
 in {

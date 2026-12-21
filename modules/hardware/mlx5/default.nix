@@ -4,7 +4,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.hardware.mlx5;
 
   opensmCommon = import ../opensm.nix {inherit lib pkgs;};

@@ -3,7 +3,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.services.pharra.network-bridge;
 in {
   options.services.pharra.network-bridge = {

@@ -3,7 +3,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.services.pharra.udev-symlink;
   mkRule = rule: let
     inherit (rule) pciPath;

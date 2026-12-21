@@ -5,7 +5,8 @@
   username,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.services.pharra.desktop;
 
   # VS Code 的 Electron safeStorage 在 KDE 下会优先选择 KWallet；

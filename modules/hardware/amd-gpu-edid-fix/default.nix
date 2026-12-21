@@ -5,7 +5,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.hardware.amd-gpu-edid-fix;
 
   # 脚本正文在 edid-fix-script.nix（约 255 行 shell + 内嵌 python），避免把 Nix 文件淹没

@@ -21,7 +21,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.services.pharra.my-module;
 in {
   options.services.pharra.my-module = {
