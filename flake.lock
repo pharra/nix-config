@@ -160,11 +160,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797922321,
-        "narHash": "sha256-OyhZaPXowY4iwlheeYGcTkKhA86OwwfX6XnrC/t6u3A=",
+        "lastModified": 1797976416,
+        "narHash": "sha256-CNrpKMqdGO9kDCL7zJuapUyi03A41ahgKi81l+eHjnw=",
         "owner": "ruxnhq",
         "repo": "guesthouse",
-        "rev": "2ae16f2dabaa366f6a903ae9dd7b92c28dbef17f",
+        "rev": "d3d4eac08e20df152c6067141cf4f8672446043c",
         "type": "github"
       },
       "original": {
