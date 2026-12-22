@@ -25,6 +25,10 @@ in {
       };
       docker = {};
       wireshark = {};
+      usb = {
+        gid = 120;
+        members = [username];
+      };
     };
     # Define a user account. Don't forget to set a password with 'passwd'.
     users.users."${username}" = {

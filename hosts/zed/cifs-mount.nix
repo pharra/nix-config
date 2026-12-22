@@ -59,10 +59,7 @@ _: {
     SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_SERIAL}=="SPDK_OCT1_001_2", OWNER="1000", MODE="0600"
 
     # usb devices
-    # fine microphone
-    SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="3142", ATTRS{idProduct}=="00a8", OWNER="1000", MODE="0600"
-    # apple
-    SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="05ac", OWNER="1000", MODE="0600"
+    SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", OWNER="usb", MODE="0600"
   '';
 
   fileSystems."/fluent" = {
