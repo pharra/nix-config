@@ -31,7 +31,7 @@ in {
           settings = {
             X11Forwarding = true;
             PermitRootLogin = "no"; # disable root login
-            PasswordAuthentication = false; # disable password login
+            PasswordAuthentication = true; # enable password login
           };
           # Enable the OpenSSH daemon.
           # The owner of the SFTP directory must be root, and the maximum allowed permission is 755; otherwise, even if the directory is owned by the SFTP user, an error will occur.
@@ -39,7 +39,7 @@ in {
             Match User sftp
               ChrootDirectory /share
               ForceCommand internal-sftp # only sftp
-              PasswordAuthentication no
+              PasswordAuthentication yes
           '';
           openFirewall = true;
         };
