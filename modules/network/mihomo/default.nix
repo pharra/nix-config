@@ -55,12 +55,13 @@ in {
       allow-lan = true;
       mode = "rule";
       log-level = "warning";
-      ipv6 = true;
+      ipv6 = false;
       find-process-mode = "always";
       external-controller = "0.0.0.0:9090";
       process-tunnel = true;
       unified-delay = true;
       tcp-concurrent = true;
+      secret = "123456";
       profile = {
         store-selected = true;
         store-fake-ip = true;

@@ -28,6 +28,9 @@
       "https://1.1.1.1/dns-query"
     ];
     nameserver-policy = {
+      "rule-set:domain-non-cn" = [
+        "https://1.1.1.1/dns-query"
+      ];
       "rule-set:domain-cn" = [
         "https://223.5.5.5/dns-query"
       ];
