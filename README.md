@@ -37,7 +37,7 @@ pharra 的 NixOS 配置：一个 flake 管多台机器、独立启动配置与�
 | --- | --- |
 | `core/` | 全机与桌面基础：`common`、`desktop`、`no-desktop`、`user-group`、`preservation`、`scripts`、`azure-tools` |
 | `desktop/` | 桌面与外壳：`kde`、`cosmic`、`denial`、`dms`、`input-method`、`flatpak`、`audio-relay` |
-| `hardware/` | 硬件驱动与固件：`mlx5`、`net-sriov`、`amd-gpu-edid-fix`、`mcontrolcenter`、`lianli-linux`、`nvme-auto`、`udev-symlink` |
+| `hardware/` | 硬件驱动与固件：`mlx5`、`net-sriov`、`mcontrolcenter`、`lianli-linux`、`nvme-auto`、`udev-symlink` |
 | `network/` | 网络与网络服务：`net-name`、`netns`、`docker-netns`、`network-bridge`、`dhcp-server`、`openwrt`、`easytier`、`mihomo`、`sftp-server` |
 | `boot/` | 引导链：`nvmf`、`boot-over-nfs`、`boot-over-nvmf`、`iscsi-root`、`ipxe-host` |
 | `vm/` | 虚拟化与客机：`libvirt`、`virtualisation`、`vfio`、`waydroid`、`archlinux` |
@@ -156,7 +156,6 @@ nix build .#packages.x86_64-linux.azure-x64
 
 | 模块 | 现状 |
 | --- | --- |
-| `hardware/amd-gpu-edid-fix` | 全仓库零引用（317 行） |
 | `network/openwrt` | `hosts/homelab` 里显式 `enable = false` |
 | `network/docker-netns` | 取值跟随 `openwrt.enable`，跟着一起关着 |
 | `hardware/lianli-linux` | `hosts/zed/hardware-configuration.nix` 里显式 `enable = false` |

@@ -114,7 +114,6 @@
   outputs = inputs @ {
     self,
     nixpkgs,
-    nixinate,
     ...
   }: let
     username = "wf";
@@ -135,7 +134,7 @@
   in {
     inherit nixosConfigurations legacyPackages;
 
-    apps = forAllSystems (system: (nixinate.nixinate.${system} self).nixinate);
+    apps = forAllSystems (system: (inputs.nixinate.nixinate.${system} self).nixinate);
 
     packages = {
       "aarch64-linux" = {
