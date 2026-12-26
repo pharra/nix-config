@@ -104,6 +104,11 @@
       url = "github:ruxnhq/guesthouse";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    reims-studio = {
+      url = "github:pharra/reims-studio";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # The `outputs` function will return all the build results of the flake.

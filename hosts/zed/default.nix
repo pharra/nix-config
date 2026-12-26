@@ -45,6 +45,7 @@ in {
   };
 
   programs.guesthouse.enable = true;
+  programs.reims-studio.enable = true;
 
   services.sunshine = lib.mkIf config.services.pharra.desktop.enable {
     enable = false;

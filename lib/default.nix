@@ -44,6 +44,7 @@
       inputs.babry.nixosModules.default
       inputs.droidloom.nixosModules.default
       inputs.guesthouse.nixosModules.default
+      inputs.reims-studio.nixosModules.default
     ]
     ++ (builtins.attrValues modules)
     ++ [
