@@ -175,12 +175,6 @@ in {
       code-cursor-fhs
     ];
 
-    programs.clash-verge = {
-      enable = false;
-      tunMode = true; # enable tun mode
-      serviceMode = true;
-    };
-
     programs.throne = {
       enable = true;
       tunMode.enable = true; # enable tun mode
@@ -192,6 +186,7 @@ in {
       udev.packages = with pkgs; [yubikey-personalization];
       pcscd.enable = true;
       yubikey-agent.enable = true;
+      gnome.gcr-ssh-agent.enable = false; # disable gnome-keyring's ssh-agent, use yubikey-agent instead
     };
 
     programs.gnupg.agent = {
