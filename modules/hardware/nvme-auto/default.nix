@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfgs = config.services.pharra.nvme-auto;
 
   mkNvmeSet = index: cfg: let

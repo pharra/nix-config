@@ -7,7 +7,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.boot.iscsi-root;
 in {
   # If you're booting entirely off another machine you may want to add

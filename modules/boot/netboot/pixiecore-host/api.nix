@@ -5,7 +5,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.services.pharra.pixiecore-host;
 
   guestSpec = guest: let

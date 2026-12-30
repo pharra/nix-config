@@ -6,7 +6,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.services.nfs-root;
   netboot = import ../netboot-root-common.nix {inherit lib pkgs;};
   nfsPort =
@@ -99,13 +100,13 @@ in {
       };
 
       fileSystems = lib.listToAttrs (lib.imap0 (_idx: peer:
-        lib.nameValuePair "/nix" {
-          device = "${peer.serverIp}:${cfg.nfs.rootPath}";
-          fsType = "nfs";
-          neededForBoot = true;
-          options = mountOptions ++ ["clientaddr=${peer.clientIp}"];
-        })
-      cfg.nfs.multipathPeers);
+          lib.nameValuePair "/nix" {
+            device = "${peer.serverIp}:${cfg.nfs.rootPath}";
+            fsType = "nfs";
+            neededForBoot = true;
+            options = mountOptions ++ ["clientaddr=${peer.clientIp}"];
+          })
+        cfg.nfs.multipathPeers);
     }
   ]);
 }

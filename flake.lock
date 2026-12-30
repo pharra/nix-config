@@ -368,26 +368,6 @@
         "type": "github"
       }
     },
-    "reims-studio": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798306809,
-        "narHash": "sha256-g1lYen0A4gwAKsri/ibJE9ssCazqahMdb9ZLzeJpqp4=",
-        "owner": "pharra",
-        "repo": "reims-studio",
-        "rev": "d590773c83d4da9f0457f9aa6a9b6b1de83692fd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pharra",
-        "repo": "reims-studio",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "NixVirt": "NixVirt",
@@ -403,7 +383,6 @@
         "nixinate": "nixinate",
         "nixpkgs": "nixpkgs_3",
         "preservation": "preservation",
-        "reims-studio": "reims-studio",
         "sops-nix": "sops-nix",
         "waydroid-nvidia-nix": "waydroid-nvidia-nix"
       }

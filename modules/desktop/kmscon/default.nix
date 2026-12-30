@@ -17,7 +17,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.services.pharra.kmscon;
 in {
   options.services.pharra.kmscon = {

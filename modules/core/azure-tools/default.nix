@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.services.pharra.azure-tools;
 
   boot-vm = pkgs.writeShellScriptBin "boot-vm" (builtins.readFile ./boot-vm.sh);
