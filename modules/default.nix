@@ -27,6 +27,7 @@
   kmscon = import ./desktop/kmscon;
   lianli-linux = import ./hardware/lianli-linux;
   libvirt = import ./vm/libvirt;
+  mandara = import ./desktop/mandara;
   mcontrolcenter = import ./hardware/mcontrolcenter;
   mihomo = import ./network/mihomo;
   mlx5 = import ./hardware/mlx5;

@@ -8,6 +8,7 @@
     cosmic = {services.pharra.cosmic.enable = true;};
     denial = {services.pharra.denial.enable = true;};
     dms = {services.pharra.dms.enable = true;};
+    mandara = {services.pharra.mandara.enable = true;};
   };
 
   names = builtins.attrNames nixos;

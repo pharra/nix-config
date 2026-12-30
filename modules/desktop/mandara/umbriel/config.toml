@@ -1,0 +1,28 @@
+# Default Umbriel configuration for the NixOS Mandara variant.
+# It is copied only when ~/.config/umbriel does not exist yet; edit the
+# copied file freely afterwards.
+
+[include.optional]
+files = ["~/.config/mandara/generated/umbriel.toml"]
+
+[environment]
+QT_QPA_PLATFORM = "wayland"
+NIXOS_OZONE_WL = "1"
+MOZ_ENABLE_WAYLAND = "1"
+MOZ_WEBRENDER = "1"
+XMODIFIERS = "@im=fcitx"
+GTK_IM_MODULE = "fcitx"
+QT_IM_MODULE = "fcitx"
+
+[layout]
+mode = "stacking"
+
+[appearance.title_bar]
+mode = "on"
+
+[keybinds]
+"Super+t" = "spawn /run/current-system/sw/bin/alacritty"
+
+[output."LG Electronics LG TV SSCR2 0x01010101"]
+hdr="auto"
+scale = 2.00

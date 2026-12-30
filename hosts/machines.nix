@@ -43,7 +43,7 @@
   {
     name = "zed";
     system = "x86_64-linux";
-    desktop = "kde";
+    desktop = "mandara";
     nixos-modules = [
       ./zed
     ];

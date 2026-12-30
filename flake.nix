@@ -81,6 +81,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    mandara = {
+      url = "github:theHamdiz/mandara";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     denial = {
       url = "github:denialwm/denial";
     };

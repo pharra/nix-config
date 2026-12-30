@@ -193,6 +193,27 @@
         "type": "github"
       }
     },
+    "mandara": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1798495425,
+        "narHash": "sha256-Yt37zASfQELA636Yn8xdTU0Uh8KdWnMouPo1njcHq3Q=",
+        "owner": "theHamdiz",
+        "repo": "mandara",
+        "rev": "82e60e21e0a0e7b48f20aa85e19880795fb96211",
+        "type": "github"
+      },
+      "original": {
+        "owner": "theHamdiz",
+        "repo": "mandara",
+        "type": "github"
+      }
+    },
     "niri": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
@@ -376,6 +397,7 @@
         "droidloom": "droidloom",
         "guesthouse": "guesthouse",
         "hjem": "hjem",
+        "mandara": "mandara",
         "niri-glass": "niri-glass",
         "nix-flatpak": "nix-flatpak",
         "nixinate": "nixinate",
@@ -384,6 +406,27 @@
         "reims-studio": "reims-studio",
         "sops-nix": "sops-nix",
         "waydroid-nvidia-nix": "waydroid-nvidia-nix"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "mandara",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798360360,
+        "narHash": "sha256-o/hgIfdzx63lANwiyxBLifR23vVS6jK6mreNfvka6Fo=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "571aca634c15edf0765a67167a4aa999f04324fe",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "sops-nix": {
