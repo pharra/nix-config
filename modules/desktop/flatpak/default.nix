@@ -88,10 +88,6 @@ in {
         origin = "flathub";
       }
       {
-        appId = "io.github.qier222.YesPlayMusic";
-        origin = "flathub";
-      }
-      {
         appId = "com.microsoft.Edge";
         origin = "flathub";
       }
@@ -117,10 +113,6 @@ in {
       }
       {
         appId = "org.videolan.VLC";
-        origin = "flathub";
-      }
-      {
-        appId = "net.lutris.Lutris";
         origin = "flathub";
       }
     ];

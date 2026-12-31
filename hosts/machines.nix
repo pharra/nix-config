@@ -43,7 +43,7 @@
   {
     name = "zed";
     system = "x86_64-linux";
-    desktop = "kde";
+    desktop = "dms";
     nixos-modules = [
       ./zed
     ];
@@ -74,6 +74,16 @@
       # 生成由 homelab 提供网络启动的系统
       inherit mkGuestSystem;
     };
+  }
+
+  # bare
+  {
+    name = "bare";
+    system = "x86_64-linux";
+    desktop = "base";
+    nixos-modules = [
+      ./bare
+    ];
   }
 
   # denial example

@@ -44,10 +44,10 @@ in {
     xdg.portal.config = {
       # 值必须是 portal 实现名（.portal 文件名），不是桌面名。
       "denial" = {
-        "org.freedesktop.impl.portal.Secret" = ["gnome-keyring"];
+        "org.freedesktop.impl.portal.Secret" = lib.mkForce ["gnome-keyring"];
       };
       "denial" = {
-        "org.freedesktop.portal.Secret" = ["gnome-keyring"];
+        "org.freedesktop.portal.Secret" = lib.mkForce ["gnome-keyring"];
       };
     };
 

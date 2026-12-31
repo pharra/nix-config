@@ -69,7 +69,6 @@ in {
         nerd-fonts.symbols-only
         nerd-fonts.fira-code
         nerd-fonts.jetbrains-mono
-        nerd-fonts.iosevka
 
         sarasa-gothic
       ];
@@ -87,7 +86,6 @@ in {
 
     # dconf is a low-level configuration system.
     programs.dconf.enable = true;
-    programs.firefox.enable = true;
 
     # Or disable the firewall altogether.
     networking.firewall.enable = lib.mkDefault false;
@@ -165,9 +163,6 @@ in {
       libfido2 # Support for FIDO2/WebAuthn
       opensc # Smart card support
       pcsclite
-
-      # bilibili
-      bilibili
 
       # Desktop development and model tools
       git-lfs
