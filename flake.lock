@@ -27,15 +27,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1798370190,
-        "narHash": "sha256-Z7qvbHGROPtrkBqdF0Bls+rBDUyNrzVBtQXe65ePGH8=",
-        "owner": "kregonia",
+        "lastModified": 1798767562,
+        "narHash": "sha256-/SXB77+u3X7jyxcAPtDBbp00+9zclfB/Ap0yAr2bVyI=",
+        "owner": "pharra",
         "repo": "babry",
-        "rev": "538de7ca4706fa54d00cb742888aa83921dcd020",
+        "rev": "6848d594069dff86676f97776d393a441b6dc27d",
         "type": "github"
       },
       "original": {
-        "owner": "kregonia",
+        "owner": "pharra",
         "repo": "babry",
         "type": "github"
       }

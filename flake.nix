@@ -96,7 +96,7 @@
     };
 
     babry = {
-      url = "github:kregonia/babry";
+      url = "github:pharra/babry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

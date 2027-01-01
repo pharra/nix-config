@@ -8,7 +8,7 @@
 
   # Containers
   virtualisation.oci-containers.containers."mybili" = {
-    image = "docker.io/pharra/mybili:latest";
+    image = "docker.io/ellermister/mybili:latest";
     environment = {
       "DB_CONNECTION" = "sqlite";
       "DB_DATABASE" = "/data/database.sqlite";

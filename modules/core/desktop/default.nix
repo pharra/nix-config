@@ -224,6 +224,7 @@ in {
             XDG_PICTURES_DIR="$HOME/Pictures"
             XDG_VIDEOS_DIR="$HOME/Videos"
             XDG_SCREENSHOTS_DIR="$HOME/Pictures/Screenshots"
+            XDG_PROJECTS_DIR="$HOME/Projects"
           '';
 
           systemd.services.create-user-dirs = {
@@ -231,7 +232,7 @@ in {
             serviceConfig.Type = "oneshot";
             script = ''
               ${pkgs.coreutils}/bin/mkdir -p "$HOME/Desktop" "$HOME/Downloads" "$HOME/Templates" "$HOME/Public" \
-                "$HOME/Documents" "$HOME/Music" "$HOME/Pictures" "$HOME/Videos" "$HOME/Pictures/Screenshots"
+                "$HOME/Documents" "$HOME/Music" "$HOME/Pictures" "$HOME/Videos" "$HOME/Pictures/Screenshots" "$HOME/Projects"
             '';
           };
         })
