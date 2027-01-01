@@ -103,4 +103,22 @@
       }
     ];
   }
+
+  # mandara example
+  {
+    name = "mandara_example";
+    system = "x86_64-linux";
+    desktop = "base";
+    nixos-modules = [
+      {
+        services.pharra.user-group.enable = true;
+        services.pharra.mandara.enable = true;
+        fileSystems."/" = {
+          device = "/dev/disk/by-label/nixos";
+          fsType = "ext4";
+        };
+        boot.loader.grub.device = "/dev/disk/by-label/boot";
+      }
+    ];
+  }
 ]

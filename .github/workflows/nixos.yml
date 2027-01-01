@@ -56,6 +56,9 @@ jobs:
           - type: output
             name: denial_example
             flake_refs: .#nixosConfigurations.denial_example.config.system.build.toplevel
+          - type: output
+            name: mandara_example
+            flake_refs: .#nixosConfigurations.mandara_example.config.system.build.toplevel
 
     steps:
       - uses: actions/checkout@v7
