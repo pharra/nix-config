@@ -47,9 +47,9 @@ jobs:
           #     denial#denial-nix-maintenance-tools
           #     denial#denial-plugin-manager
           #     denial#denial-unstable
-          - type: output
-            name: azure
-            flake_refs: .#nixosConfigurations.azure.config.system.build.toplevel
+          # - type: output
+          #   name: azure
+          #   flake_refs: .#nixosConfigurations.azure.config.system.build.toplevel
           - type: output
             name: homelab
             flake_refs: .#nixosConfigurations.homelab.config.system.build.toplevel
